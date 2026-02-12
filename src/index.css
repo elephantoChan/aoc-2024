@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #f3f4f6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #1f2937;
+}
+
+#root {
+  width: 100%;
+}
+
+@layer components {
+  .btn-pokemon {
+    @apply bg-pokemon-blue hover:bg-pokemon-darkblue text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 shadow-md;
+  }
+  .btn-pokemon-yellow {
+    @apply bg-pokemon-yellow hover:bg-[#e6b800] text-pokemon-blue font-bold py-2 px-4 rounded-lg transition-colors duration-200 shadow-md;
+  }
+}
+
+.pokemon-silhouette {
+  filter: brightness(0) saturate(100%);
+  transition: filter 0.5s ease-in-out;
+}
+
+.pokemon-revealed {
+  filter: brightness(1) saturate(100%);
+}
+
+@keyframes bounce-short {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-short {
+  animation: bounce-short 1s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
